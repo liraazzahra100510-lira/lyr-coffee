@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>LYR Coffee — Login</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #3e2723, #6d4c41);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 2.5rem 2rem;
+      width: 90%;
+      max-width: 360px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+      text-align: center;
+    }
+
+    .logo { margin-bottom: 1.5rem; }
+
+    .logo h1 {
+      font-size: 2rem;
+      color: #3e2723;
+      letter-spacing: 2px;
+    }
+
+    .logo span { color: var(--brown-900, #3e2723); }
+
+
+    .logo p {
+      color: #888;
+      font-size: 0.85rem;
+      margin-top: 0.3rem;
+    }
+
+    .divider {
+      border: none;
+      border-top: 1px solid #eee;
+      margin: 1.5rem 0;
+    }
+
+    .google-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      width: 100%;
+      padding: 0.9rem;
+      border: 1.5px solid #e0e0e0;
+      border-radius: 12px;
+      background: #fff;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: #333;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .google-btn:hover {
+      background: #f5f5f5;
+      border-color: #bbb;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .google-btn img {
+      width: 22px;
+      height: 22px;
+    }
+
+    .error {
+      background: #fff0f0;
+      color: #c0392b;
+      border: 1px solid #f5c6cb;
+      border-radius: 8px;
+      padding: 0.7rem 1rem;
+      font-size: 0.84rem;
+      margin-top: 1rem;
+      display: none;
+    }
+
+    .loading {
+      color: #888;
+      font-size: 0.85rem;
+      margin-top: 1rem;
+      display: none;
+    }
+
+    .footer-note {
+      margin-top: 1.5rem;
+      font-size: 0.78rem;
+      color: #aaa;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="logo">
+      <h1>LYR <span>Coffee</span> ☕</h1>
+      <p>Masuk untuk mulai memesan</p>
+    </div>
+
+    <hr class="divider"/>
+
+    <button class="google-btn" id="googleLoginBtn">
+      <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google"/>
+      Masuk dengan Google
+    </button>
+
+    <div class="error" id="errorMsg"></div>
+    <div class="loading" id="loadingMsg">⏳ Sedang masuk...</div>
+
+    <p class="footer-note">Dengan masuk, kamu menyetujui syarat & ketentuan LYR Coffee</p>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+    import { getAuth, GoogleAuthProvider, signInWithPopup } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCn5iAmyD0sc-8aORDfPX0Uu4hyEzq1bDc",
+      authDomain: "lyr-coffee.firebaseapp.com",
+      projectId: "lyr-coffee",
+      storageBucket: "lyr-coffee.firebasestorage.app",
+      messagingSenderId: "463672956672",
+      appId: "1:463672956672:web:7542fe2c1369ad849005e5"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const provider = new GoogleAuthProvider();
+
+    document.getElementById('googleLoginBtn').addEventListener('click', loginGoogle);
+
+    async function loginGoogle() {
+      const errorMsg = document.getElementById('errorMsg');
+      const loadingMsg = document.getElementById('loadingMsg');
+
+      errorMsg.style.display = 'none';
+      loadingMsg.style.display = 'block';
+
+      try {
+        const result = await signInWithPopup(auth, provider);
+        const user = result.user;
+
+        localStorage.setItem('userName', user.displayName);
+        localStorage.setItem('userPhoto', user.photoURL);
+
+        // Redirect ke dashboard admin
+        window.location.href = 'dasboard.html';
+
+
+      } catch (error) {
+        loadingMsg.style.display = 'none';
+
+        let pesan = 'Login gagal, coba lagi.';
+        if (error.code === 'auth/popup-closed-by-user') pesan = 'Popup ditutup, coba lagi.';
+        if (error.code === 'auth/network-request-failed') pesan = 'Cek koneksi internet kamu!';
+
+        errorMsg.textContent = pesan;
+        errorMsg.style.display = 'block';
+      }
+    }
+  </script>
+</body>
+</html>

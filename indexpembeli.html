@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LYR Coffee</title>
+  <link rel="stylesheet" href="style/lyr-common.css">
+</head>
+
+
+<body>
+  <header>
+    <h1>LYR Coffee ☕</h1>
+    <p>Kopi Modern & Premium</p>
+  </header>
+
+  <nav>
+    <a href="#about" data-target="about" class="active">Beranda</a>
+    <a href="#menu" data-target="menu">Menu</a>
+    <a href="#cartpage" data-target="cartpage">Keranjang</a>
+    <a href="#profil" data-target="profil">Profil</a>
+    <a href="#contact" data-target="contact">Kontak</a>
+    <a href="#admin" data-target="admin">Lihat Pesanan</a>
+  </nav>
+
+  <!-- BERANDA -->
+  <section id="about" class="active">
+    <div class="container">
+      <div class="hero">
+        <h2>Welcome to LYR Coffee</h2>
+        <p>Tempat terbaik untuk menikmati kopi berkualitas ☕</p>
+      </div>
+
+      <div class="panel">
+        <h2 style="margin-top:0;">Tentang Kami</h2>
+        <p style="text-align:center;"><b>LYR Coffee</b></p>
+        <p style="margin-top:8px; text-align:center;">Tempat terbaik untuk menikmati kopi berkualitas ☕</p>
+
+        <p>LYR Coffee adalah coffee shop yang hadir untuk memberikan pengalaman menikmati kopi dengan suasana hangat, nyaman, dan modern.</p>
+        <p>Kami menghadirkan berbagai pilihan minuman kopi berkualitas yang diracik dengan penuh perhatian agar setiap tegukan memberikan rasa yang khas dan berkesan.</p>
+        <p>Lebih dari sekadar tempat minum kopi, LYR Coffee adalah ruang untuk bersantai, berbagi cerita, bekerja, dan menemukan inspirasi.</p>
+        <p>Dengan dukungan teknologi digital, kami menyediakan sistem pemesanan online yang memudahkan pelanggan.</p>
+
+        <p><b>Visi kami</b></p>
+        <p>Menjadi coffee shop modern dengan kualitas dan pelayanan terbaik.</p>
+
+        <p><b>Misi kami:</b></p>
+        <ul>
+          <li>Menyediakan kopi berkualitas tinggi</li>
+          <li>Memberikan pelayanan terbaik</li>
+          <li>Menciptakan suasana nyaman</li>
+          <li>Menghadirkan inovasi digital</li>
+        </ul>
+
+        <h3>Beli Online</h3>
+        <p>Tempat terbaik untuk menikmati kopi berkualitas ☕</p>
+
+        <h3>Cara Pesan</h3>
+        <ol>
+          <li>Buka website LYR Coffee</li>
+          <li>Masuk ke bagian Menu</li>
+          <li>Pilih menu</li>
+          <li>Isi alamat</li>
+          <li>Checkout</li>
+        </ol>
+
+        <h2 style="margin-top:18px;">PROFIL PENGELOLA</h2>
+        <p>Nama: Lira Azzahra</p>
+        <p>Jabatan: Owner</p>
+        <p>Kontak: lyrcoffee@gmail.com</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section id="menu">
+    <div class="container">
+      <h2 class="page-title">Menu & Order</h2>
+
+      <div class="grid">
+        <div class="card">
+          <img
+            src="https://uploads.onecompiler.io/44csdjeth/44ktver25/cup-of-hot-espresso-with-a-nice-crema-on-a-rustic-concrete-table-with-a-pile-of-roasted-arabica-coffee-photo.jpg"
+            alt="Espresso" />
+          <h3>Espresso</h3>
+          <p class="price">Rp 15.000</p>
+          <button onclick="addCart('Espresso',15000)">Tambah</button>
+        </div>
+
+        <div class="card">
+          <img
+            src="https://uploads.onecompiler.io/44csdjeth/44ktver25/a-glass-of-caffe-latte-with-milk-foam-creative-photo-services.jpg"
+            alt="Latte" />
+          <h3>Latte</h3>
+          <p class="price">Rp 22.000</p>
+          <button onclick="addCart('Latte',22000)">Tambah</button>
+        </div>
+
+        <div class="card">
+          <img
+            src="https://uploads.onecompiler.io/44csdjeth/44ktver25/PWC_OrzoBimbo_Cappuccino-le-alternative-scaled.webp"
+            alt="Cappuccino" />
+          <h3>Cappuccino</h3>
+          <p class="price">Rp 20.000</p>
+          <button onclick="addCart('Cappuccino',20000)">Tambah</button>
+        </div>
+
+        <div class="card">
+          <img src="https://uploads.onecompiler.io/44csdjeth/44ktver25/AmericanoHotandIced-3.webp" alt="Americano" />
+          <h3>Americano</h3>
+          <p class="price">Rp 18.000</p>
+          <button onclick="addCart('Americano',18000)">Tambah</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KERANJANG -->
+  <section id="cartpage">
+    <div class="container">
+      <h2 class="page-title">Keranjang</h2>
+
+      <div class="row">
+        <div class="cart">
+          <h3 style="margin-top:0;">Isi Keranjang</h3>
+          <div id="cart"></div>
+
+          <div class="summary">
+            <div class="line"><span>Subtotal</span><span>Rp <span id="subtotal">0</span></span></div>
+            <div class="line"><span>Diskon</span><span>Rp <span id="discount">0</span></span></div>
+            <div class="line total"><span>Total</span><span>Rp <span id="total">0</span></span></div>
+          </div>
+
+          <label for="payment">Metode Pembayaran</label>
+          <select id="payment">
+            <option value="Cash">Cash</option>
+            <option value="QRIS">QRIS</option>
+          </select>
+
+          <label for="payAmount">Uang dibayar (untuk Cash)</label>
+          <input type="number" id="payAmount" placeholder="Contoh: 50000" />
+
+          <label for="nama">Nama</label>
+          <input type="text" id="nama" placeholder="Masukkan nama" />
+
+          <label for="alamat">Alamat</label>
+          <input type="text" id="alamat" placeholder="Masukkan alamat pengantaran">
+          <p class="small-note">Diskon otomatis: 10% jika subtotal ≥ Rp 100.000</p>
+
+          <div style="margin-top:14px;">
+            <button onclick="checkout()">Checkout</button>
+          </div>
+        </div>
+
+        <div style="width:100%; max-width:520px;">
+          <div class="qris-box" id="qrisBox">
+            <h3 style="margin-top:0;">Scan QRIS</h3>
+            <p style="margin:6px 0 12px; color:var(--muted);">Total Bayar: <b>Rp <span id="qrisTotal">0</span></b></p>
+            <img id="qrisImg" src="" alt="QRIS" />
+            <div style="margin-top:14px;">
+              <button class="qris-btn" onclick="confirmPayment()">Sudah Bayar</button>
+            </div>
+          </div>
+
+          <div id="receipt" class="receipt-wrap" style="display:none;">
+            <!-- akan diisi oleh JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KONTAK -->
+  <section id="contact">
+    <div class="container">
+      <h2 class="page-title">Kontak</h2>
+      <div class="panel" style="max-width:720px; margin:0 auto;">
+        <p>Email: hello@lyrcoffee.dev</p>
+        <p>WA : 08xxxxxxxxxx</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROFIL -->
+  <section id="profil">
+    <div class="container">
+      <h2 class="page-title">Tentang Saya</h2>
+
+      <div class="panel" style="max-width:820px; margin:0 auto;">
+        <div style="display:flex; gap:16px; align-items:center; justify-content:center; flex-wrap:wrap;">
+          <div style="text-align:center;">
+            <img
+              src="https://uploads.onecompiler.io/44csdjeth/44ns9hehu/WhatsApp%20Image%202026-05-09%20at%2021.09.56.jpeg"
+              width="150"
+              style="border-radius:18px; margin-bottom:10px; object-fit:cover; box-shadow:0 10px 25px rgba(0,0,0,.12); border:4px solid rgba(255,255,255,.6);"
+              alt="Foto Profil" />
+            <div style="display:inline-flex; gap:8px; align-items:center; background:rgba(255,255,255,.12); padding:8px 12px; border-radius:999px; font-weight:900;">
+              <span style="width:10px;height:10px;border-radius:50%;background:#c8993a;display:inline-block;"></span>
+              <span style="font-size:12.5px;">Siswa RPL • Web Developer</span>
+            </div>
+          </div>
+
+          <div style="min-width:280px; max-width:520px;">
+            <h3 style="margin:0 0 10px; font-size:20px; color:#fff;">Lira Azzahra</h3>
+            <p style="margin:0 0 10px; line-height:1.6;">
+              Halo! Saya <b>Lira Azzahra</b>, penggemar teknologi digital yang fokus ke <b>desain website</b> dan
+              <b>pengembangan kreatif</b>. Saya suka membangun pengalaman user yang rapi, cepat, dan enak dilihat.
+            </p>
+            <div style="display:grid; grid-template-columns:repeat(2,minmax(140px,1fr)); gap:10px; margin-top:12px;">
+              <div style="background:rgba(255,255,255,.10); padding:12px; border-radius:14px;">
+                <div style="font-size:12.5px; font-weight:900; color:rgba(255,255,255,.85);">Fokus</div>
+                <div style="margin-top:6px; font-weight:900; color:#fff;">UI/UX + Frontend</div>
+              </div>
+              <div style="background:rgba(255,255,255,.10); padding:12px; border-radius:14px;">
+                <div style="font-size:12.5px; font-weight:900; color:rgba(255,255,255,.85);">Skill</div>
+                <div style="margin-top:6px; font-weight:900; color:#fff;">HTML • CSS • JS</div>
+              </div>
+            </div>
+            <p style="margin:12px 0 0; color:rgba(255,255,255,.9); font-size:13.5px;">
+              Project <b>LYR Coffee</b> dibuat untuk mengasah kemampuan web sekaligus memahami alur pemesanan online.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ADMIN -->
+  <section id="admin">
+    <div class="container">
+      <h2 class="page-title">Admin Pesanan</h2>
+
+      <div class="panel">
+        <button onclick="loadOrders()">Refresh Pesanan</button>
+
+        <div id="ordersList" style="margin-top:20px;">Belum ada data</div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 LYR Coffee</p>
+  </footer>
+
+  <!-- Firebase -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getDatabase, ref, push, get, update, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+    window.firebaseUpdate = update;
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCn5iAmyD0sc-8aORDfPX0Uu4hyEzq1bDc",
+      authDomain: "lyr-coffee.firebaseapp.com",
+      databaseURL: "https://lyr-coffee-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "lyr-coffee",
+      storageBucket: "lyr-coffee.firebasestorage.app",
+      messagingSenderId: "463672956672",
+      appId: "1:463672956672:web:7542fe2c1369ad849005e5"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+
+    window.db = db;
+    window.firebaseRef = ref;
+    window.firebasePush = push;
+    window.firebaseGet = get;
+    window.firebaseOnValue = onValue;
+  </script>
+
+  <script src="pembeli.js"></script>
+
+  <!-- inline buyer JS dihapus agar pakai pembeli.js saja -->
+</body>
+
+</html>
+
